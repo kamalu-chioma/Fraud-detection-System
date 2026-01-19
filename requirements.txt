@@ -1,0 +1,9 @@
+Flask
+torch
+numpy
+pandas
+scikit-learn
+gunicorn
+serverless-wsgi
+# serverless-http
+

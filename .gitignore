@@ -22,10 +22,13 @@ ENV/
 conda-meta/
 
 # === Data and Outputs ===
+# Include model files for deployment
 !data/*.pkl
+!data/*.pth
 data/*.npz
 data/*.npy
 results/
+# Allow model files in data directory for deployment
 models/*.pth
 models/*.txt
 models/*.png
@@ -47,3 +50,6 @@ desktop.ini
 *.log
 logs/
 *.bak
+
+# === Vercel ===
+.vercel

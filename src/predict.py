@@ -27,9 +27,14 @@ def predict_anomalies(input_path, model_path, threshold_path, output_path = None
         mse = F.mse_loss(outputs, X, reduction='none').mean(dim=1)
         anomaly_scores = mse.numpy()
 
-    # Load threshold
-    with open(threshold_path, 'r') as f:
-        threshold = float(f.read().strip())
+    # Load threshold (support both pickle and text formats)
+    if threshold_path.endswith('.pkl'):
+        import pickle
+        with open(threshold_path, 'rb') as f:
+            threshold = pickle.load(f)
+    else:
+        with open(threshold_path, 'r') as f:
+            threshold = float(f.read().strip())
     
     # Normalize anomaly scores for confidence
     min_score = anomaly_scores.min()
